@@ -1,0 +1,9 @@
+# Archivos sensibles - NO subir a GitHub
+config.php
+
+# Archivos de entorno
+*.env
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

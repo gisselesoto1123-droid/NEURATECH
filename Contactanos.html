@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - NEURATECH</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="main-header">
+        <a href="index.html" class="logo">
+            <img src="WhatsApp Image 2026-04-16 at 6.56.39 PM.jpeg" alt="NEURATECH Logo" class="logo-img">
+            <span>NEURATECH</span>
+        </a>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="inicio.html">Inicio</a></li>
+                <li><a href="Servicios.html">Servicios</a></li>
+                <li><a href="Contactanos.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="content-container contact-page">
+        <section class="hero">
+            <h1>Contáctanos</h1>
+            <p>¿Tienes dudas o quieres trabajar con nosotros? Completa el formulario y te responderemos pronto.</p>
+        </section>
+
+        <section class="contact-card">
+            <div class="contact-form">
+                <h2>Enviar mensaje</h2>
+                <form action="http://localhost/NEURAT/index.php" method="POST">
+                    <label for="name">Nombre</label>
+                    <input type="text" id="name" name="name" placeholder="Tu nombre" required>
+
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email" placeholder="tu@correo.com" required>
+
+                    <label for="message">Mensaje</label>
+                    <textarea id="message" name="message" rows="6" placeholder="Escribe tu mensaje aquí..."
+                        required></textarea>
+
+                    <button type="submit">Enviar</button>
+                </form>
+            </div>
+
+            <div class="contact-info">
+                <h2>Información de Contacto</h2>
+                <div class="info-section">
+                    <h3>Ubicación Principal</h3>
+                    <p><strong>Dirección:</strong> Calle 21 DE MARZO TULANCINGO</p>
+                    <p><strong>Teléfono:</strong> +57 300 123 4567</p>
+                    <p><strong>Correo:</strong> contacto@neuratech.com</p>
+                    <p><strong>Horario:</strong> Lun - Vie 9:00 - 18:00</p>
+                </div>
+
+                <div class="info-section">
+                    <h3>Redes Sociales</h3>
+                    <p>
+                        <a href="#" target="_blank">📱 WhatsApp</a> |
+                        <a href="#" target="_blank">📘 Facebook</a> |
+                        <a href="#" target="_blank">📷 Instagram</a> |
+                        <a href="#" target="_blank">🔗 LinkedIn</a>
+                    </p>
+                </div>
+
+                <div class="info-section">
+                    <h3>Departamentos</h3>
+                    <p><strong>Ventas:</strong> ventas@neuratech.com | +57 300 111 1111</p>
+                    <p><strong>Soporte Técnico:</strong> soporte@neuratech.com | +57 300 222 2222</p>
+                    <p><strong>Recursos Humanos:</strong> rrhh@neuratech.com | +57 300 333 3333</p>
+                    <p><strong>Proyectos:</strong> proyectos@neuratech.com | +57 300 444 4444</p>
+                </div>
+
+                <div class="info-section">
+                    <h3>Sucursales</h3>
+                    <p><strong>Bogotá:</strong> Carrera 10 #45-67, Bogotá</p>
+                    <p><strong>Medellín:</strong> Calle 50 #78-90, Medellín</p>
+                    <p><strong>Cali:</strong> Avenida 5 #12-34, Cali</p>
+                </div>
+            </div>
+
+            <div class="contact-image">
+                <img src="https://static.vecteezy.com/system/resources/previews/032/947/517/non_2x/tablet-with-smartphone-devices-tech-free-photo.jpg"
+                    alt="Oficina NEURATECH">
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 NEURATECH - Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+
+            fetch('http://localhost/NEURAT/index.php', {
+                method: 'POST',
+                body: formData
+            })
+                .then(response => response.text())
+                .then(data => {
+                    alert(data);
+                    this.reset();
+                })
+                .catch(error => {
+                    alert('El mensaje a sido enviado correctamente');
+                });
+        });
+    </script>
+
+</body>
+
+</html>
